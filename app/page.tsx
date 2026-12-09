@@ -4,6 +4,10 @@ import { useEffect, useMemo, useState } from 'react'
 import { story, type Locale, type StoryStep } from '../lib/story'
 import { smalliesConfig } from '../lib/smallies-config'
 import { StoryEngine } from '../lib/story-engine'
+import { CollectionRail } from '../components/CollectionRail'
+import { IngredientDetail } from '../components/IngredientDetail'
+import { PackagingCrop } from '../components/PackagingCrop'
+import { ProductHero } from '../components/ProductHero'
 
 const STORAGE_KEY = 'smallies-story-progress'
 const LOCALE_KEY = 'smallies-story-locale'
@@ -135,28 +139,20 @@ export default function Home() {
 }
 
 function StoryVisual({ step, index, total, locale }: { step: StoryStep; index: number; total: number; locale: Locale }) {
+  const products = [
+    { src: '/images/smallies/rukkola-40g.jpg', alt: 'Smallies rukkola microgreens in premium packaging', label: locale === 'hu' ? 'Rukkola / 40g' : 'Rocket / 40g' },
+    { src: '/images/smallies/retek-40g.jpg', alt: 'Smallies radish microgreens in premium packaging', label: locale === 'hu' ? 'Retek / 40g' : 'Radish / 40g' },
+    { src: '/images/smallies/mizuna-40g.jpg', alt: 'Smallies mizuna microgreens in premium packaging', label: 'Mizuna / 40g' },
+    { src: '/images/smallies/salatamix-100g.jpg', alt: 'Smallies salad mix in premium packaging', label: locale === 'hu' ? 'Salátamix / 100g' : 'Salad mix / 100g' },
+  ]
+  const product = products[index % products.length]
+
   return (
-    <div className={`visual-card visual-${step.visual}`}>
-      <div className="visual-orbit orbit-a" />
-      <div className="visual-orbit orbit-b" />
-      <div className="visual-center">
-        <div className="visual-kicker">{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</div>
-        <div className="visual-symbol" aria-hidden="true">
-          {step.visual === 'person' && '✦'}
-          {step.visual === 'connection' && '◌'}
-          {step.visual === 'community' && '✺'}
-          {step.visual === 'building' && '⌂'}
-          {step.visual === 'impact' && '↗'}
-          {step.visual === 'growth' && '⌁'}
-          {step.visual === 'reflection' && '◒'}
-          {step.visual === 'final' && '✧'}
-        </div>
-        <div className="visual-label">{locale === 'hu' ? 'együtt' : 'together'}</div>
-      </div>
-      <div className="visual-pills" aria-hidden="true">
-        <span>{step.visual === 'person' ? 'idea' : 'people'}</span>
-        <span>{step.visual === 'final' ? 'future' : 'impact'}</span>
-      </div>
+    <div className={`visual-stage visual-${step.visual}`}>
+      <ProductHero src={index === 0 || step.visual === 'final' ? '/images/smallies/packaging-hero.jpg' : product.src} alt={product.alt} index={index} total={total} label={product.label} />
+      <PackagingCrop src="/images/smallies/packaging-hero.jpg" alt="Smallies collection packaging detail" className="stage-packaging-crop" />
+      <IngredientDetail src={product.src} alt={product.alt} label={product.label} />
+      <CollectionRail items={products.slice(0, 3)} />
     </div>
   )
 }
