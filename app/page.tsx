@@ -132,7 +132,7 @@ export default function Home() {
         <span>{String(step + 1).padStart(2, '0')}</span>
         <span className="footer-line" />
         <span>{String(total).padStart(2, '0')}</span>
-        <span className="footer-note">{locale === 'hu' ? 'együtt építjük' : 'built together'}</span>
+        <span className="footer-note">{locale === 'hu' ? 'minőség, tervezetten' : 'quality, by design'}</span>
       </footer>
     </main>
   )
